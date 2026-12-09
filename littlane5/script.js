@@ -29,7 +29,7 @@ class Particles{
                 vx:(Math.random()-.5)*.5,
                 vy:(Math.random()-.5)*.5,
                 size:Math.random()*2+.5,
-                color:(document.documentElement.dataset.theme==='halloween'?['#f07a1a','#ffa04d','#ffcc4d','#d45a00','#ff6a00']:['#ff00ff','#00f0ff','#b400ff','#ff2d95','#7b00ff'])[Math.floor(Math.random()*5)],
+                color:['#ff00ff','#00f0ff','#b400ff','#ff2d95','#7b00ff'][Math.floor(Math.random()*5)],
                 alpha:Math.random()*.5+.2,
                 pulse:Math.random()*Math.PI*2
             });
@@ -416,16 +416,16 @@ class ThemeToggle{
         this.btn=document.getElementById('themeToggle');
         this.label=document.getElementById('toggleLabel');
         if(!this.btn)return;
-        this.isDark=false; // false = Halloween (default), true = Sundowner
-        document.documentElement.dataset.theme = 'halloween';
-        if (this.label) this.label.textContent = 'Sundowner Mode';
+        this.isDark=false;
+        document.documentElement.dataset.theme = 'light';
+        if (this.label) this.label.textContent = 'Dark Mode';
         this.btn.addEventListener('click',()=>this.toggle());
     }
     toggle(){
         this.isDark=!this.isDark;
-        document.documentElement.dataset.theme=this.isDark?'light':'halloween';
+        document.documentElement.dataset.theme=this.isDark?'dark':'light';
         if (this.label) {
-            this.label.textContent = this.isDark ? 'Halloween Mode' : 'Sundowner Mode';
+            this.label.textContent = this.isDark ? 'Light Mode' : 'Dark Mode';
         }
         // Swap images
         document.querySelectorAll('[data-light][data-dark]').forEach(img=>{

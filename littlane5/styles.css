@@ -253,13 +253,16 @@ select.littix-input option{background:#211011;color:#fff7f1}
 .mobile-menu.active .mobile-cta{opacity:1;transform:translateY(0)}
 
 /* ==================== HERO ==================== */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;perspective:1200px}
-.hero-bg{position:absolute;inset:-8%;z-index:0;will-change:transform}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;perspective:1200px;background:#f5b26e}
+.hero-bg{position:absolute;inset:-8%;z-index:0;will-change:transform;background:linear-gradient(180deg,rgba(255,238,210,.1),rgba(255,180,92,.12)),url('images/sky-hero.jpg') center/cover no-repeat}
 .hero-bg-img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.3) contrast(1.05) brightness(1.05);transition:filter 1s ease,opacity .6s ease}
 .hero-content{position:relative;z-index:2;padding:0 48px;padding-top:100px;display:flex;flex-direction:column;align-items:center}
 .hero-title{text-align:center;margin-bottom:24px;width:100%}
 .hero-line-wrap{overflow:hidden;display:block;perspective:800px}
 .hero-line{display:block;font-family:var(--font-d);font-weight:900;font-size:clamp(48px,12vw,200px);line-height:.88;letter-spacing:-2px;text-transform:uppercase;color:var(--dark);transform:translateY(110%) rotateX(-15deg);transform-origin:bottom center;will-change:transform,opacity;text-align:center}
+[data-theme="dark"] .hero{background:#0b0915}
+[data-theme="dark"] .hero-bg{background:linear-gradient(180deg,rgba(6,5,16,.78) 0%,rgba(8,5,18,.53) 44%,rgba(6,4,13,.84) 100%),url('images/rave-sky.jpg') center/cover no-repeat}
+[data-theme="dark"] .hero .hero-line,[data-theme="dark"] .hero .hero-bold{color:var(--light);text-shadow:0 12px 42px rgba(0,0,0,.34)}
 .hero-mobile{display:none;}
 .hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;width:100%;max-width:900px;margin:20px auto 0}
 .hero-bottom-left,.hero-bottom-right{display:flex;flex-direction:column}
@@ -267,8 +270,11 @@ select.littix-input option{background:#211011;color:#fff7f1}
 .hero-bold{font-family:var(--font-d);font-weight:800;font-size:clamp(22px,5vw,80px);text-transform:uppercase;line-height:.95;letter-spacing:-1px;opacity:0;transform:translateY(40px);will-change:transform,opacity}
 .hero-sub-section{position:relative;z-index:2;text-align:center;padding:32px 48px 48px}
 .hero-tagline{font-size:15px;line-height:2;opacity:0;font-weight:400;color:rgba(14,11,7,.55);margin-bottom:32px;letter-spacing:.3px}
+[data-theme="dark"] .hero .hero-tagline{color:rgba(245,240,232,.72)}
 .hero-scroll-indicator{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeinup .8s var(--ease) 2.8s forwards}
 .scroll-line{width:1px;height:44px;background:rgba(14,11,7,.12);position:relative;overflow:hidden}
+[data-theme="dark"] .hero .scroll-line{background:rgba(245,240,232,.28)}
+[data-theme="dark"] .hero .hero-scroll-indicator span{color:var(--light);opacity:.62}
 .scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--accent);animation:scrollpulse 2s var(--ease2) infinite}
 @keyframes scrollpulse{0%{top:-100%}50%{top:100%}100%{top:100%}}
 @keyframes fadeinup{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
@@ -558,5 +564,8 @@ select.littix-input option{background:#211011;color:#fff7f1}
 .logo-on-light{display:none}
 [data-theme="light"] .logo-on-dark{display:none}
 [data-theme="light"] .logo-on-light{display:block}
+[data-theme="dark"] .navbar:not(.scrolled) .logo-on-dark{display:block}
+[data-theme="dark"] .navbar:not(.scrolled) .logo-on-light{display:none}
+@media(max-width:768px){[data-theme="dark"] .hero .hero-small-line,[data-theme="dark"] .hero .mobile-icon{color:var(--light)}[data-theme="dark"] .hero .deco-line,[data-theme="dark"] .hero .mobile-divider{background:var(--light)}}
 .loader-logo{display:block;width:clamp(150px,22vw,220px);height:auto;margin:0 auto}
 @media(max-width:768px){.logo-img{height:64px}.navbar.scrolled .logo-img{height:50px}}
